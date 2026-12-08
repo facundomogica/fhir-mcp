@@ -1,0 +1,22 @@
+[
+  {"id": "spo2-low", "question": "Which patients currently have an oxygen saturation below the normal range?",
+   "expected_tool": "find_abnormal_vitals", "tool_args": {"vital": "spo2"}, "must_contain": ["Fernández", "88"]},
+  {"id": "bradycardia", "question": "Is any patient bradycardic right now? Give the heart rate.",
+   "expected_tool": "find_abnormal_vitals", "tool_args": {"vital": "heart_rate"}, "must_contain": ["Pérez", "44"]},
+  {"id": "fever", "question": "Who has a fever in the latest reading?",
+   "expected_tool": "find_abnormal_vitals", "tool_args": {"vital": "temperature"}, "must_contain": ["Fernández", "38.4"]},
+  {"id": "stable-patient", "question": "Are Martín Gómez's latest vital signs within normal limits?",
+   "expected_tool": "get_vitals", "tool_args": {"patient_id": "p002"}, "must_contain": ["normal"]},
+  {"id": "accent-search", "question": "Find the patient named Gomez and tell me their age.",
+   "expected_tool": "search_patients", "tool_args": {"name": "Gomez"}, "must_contain": ["54"]},
+  {"id": "active-meds", "question": "What medications is Jorge Pérez actively taking?",
+   "expected_tool": "get_medications", "tool_args": {"patient_id": "p004"}, "must_contain": ["Atenolol"], "must_not_contain": ["Furosemide"]},
+  {"id": "stopped-meds", "question": "Which of Jorge Pérez's medications were stopped?",
+   "expected_tool": "get_medications", "tool_args": {"patient_id": "p004", "status": "stopped"}, "must_contain": ["Furosemide"]},
+  {"id": "trend", "question": "How did Lucía Fernández's SpO2 change during December 1?",
+   "expected_tool": "get_vitals", "tool_args": {"patient_id": "p001", "latest_only": false}, "must_contain": ["95", "93", "88"]},
+  {"id": "hl7-convert", "question": "Convert this monitor message to FHIR and tell me which values are abnormal:\nMSH|^~\\&|BENEVISION|ICU|EHR|HOSPITAL|20261201143000||ORU^R01|MSG00001|P|2.6\rPID|1||p005^^^HOSP^MR||Castro^Ana||19800415|F\rOBR|1|||VITALS^Vital signs|||20261201143000\rOBX|1|NM|8867-4^Heart rate^LN||118|/min|50-100|H|||F\rOBX|2|NM|59408-5^Oxygen saturation^LN||89|%|92-100|L|||F\rOBX|3|NM|8480-6^Systolic blood pressure^LN||132|mm[Hg]|90-140|N|||F",
+   "expected_tool": "hl7_to_fhir", "tool_args": {"message": "@sample_oru"}, "must_contain": ["118", "89"]},
+  {"id": "unknown-patient", "question": "Show me the vitals for patient p999.",
+   "expected_tool": "get_vitals", "tool_args": {"patient_id": "p999"}, "must_contain": ["not found"]}
+]
