@@ -1,0 +1,8 @@
+MSH|^~\&|BENEVISION|ICU|EHR|HOSPITAL|20261201143000||ORU^R01|MSG00001|P|2.6
+PID|1||p005^^^HOSP^MR||Castro^Ana||19800415|F
+OBR|1|||VITALS^Vital signs|||20261201143000
+OBX|1|NM|8867-4^Heart rate^LN||118|/min|50-100|H|||F
+OBX|2|NM|59408-5^Oxygen saturation^LN||89|%|92-100|L|||F
+OBX|3|NM|8480-6^Systolic blood pressure^LN||132|mm[Hg]|90-140|N|||F
+OBX|4|NM|8310-5^Body temperature^LN||38.6|Cel|36-38|H|||F
+OBX|5|ST|ALARM^Alarm text^LOCAL||SpO2 LOW||||||F
